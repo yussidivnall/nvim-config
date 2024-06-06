@@ -19,7 +19,7 @@ return {
 			require("luasnip.loaders.from_vscode").lazy_load()
 
 			cmp.setup({
-        -- preselect = cmp.PreselectMode.None,
+        preselect = cmp.PreselectMode.None,
 				snippet = {
 					expand = function(args)
             print("Expanding")
@@ -37,21 +37,11 @@ return {
 					["<C-e>"] = cmp.mapping.abort(),
 					-- ["<CR>"] = cmp.mapping.confirm({ select = true }),
 					["<CR>"] = cmp.mapping(function(fallback)
-						if cmp.visible() then
-							if luasnip.expandable() then
-                print("Expandible")
-								luasnip.expand()
-							else
-                print("Not Expandible")
-								cmp.confirm({
-                  -- behavior = cmp.ConfirmBehavior.Insert,
-									select = false,
-								})
-							end
-						else
-                print("Not visible")
-							fallback()
-						end
+            if cmp.get_active_entry() then
+              cmp.confirm({select = true})
+            else
+              fallback()
+            end
 					end),
 
 					["<Tab>"] = cmp.mapping(function(fallback)
