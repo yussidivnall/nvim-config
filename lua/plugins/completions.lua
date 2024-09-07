@@ -2,8 +2,13 @@ return {
 	{
 		"hrsh7th/cmp-nvim-lsp",
 	},
+  {
+    "benfowler/telescope-luasnip.nvim",
+    module = "telescope._extensions.luasnip",  -- if you wish to lazy-load
+  },
 	{
 		"L3MON4D3/LuaSnip",
+    build = "make install_jsregexp",
 		dependencies = {
 			"saadparwaiz1/cmp_luasnip",
 			"rafamadriz/friendly-snippets",
@@ -13,17 +18,22 @@ return {
 		"hrsh7th/nvim-cmp",
     version = "v2.*",
     build = "make install_jsregexp",
+    dependencies = {
+      "hrsh7th/cmp-buffer",
+      "hrsh7th/cmp-path",
+    },
 		config = function()
 			local cmp = require("cmp")
       local luasnip = require("luasnip")
 			require("luasnip.loaders.from_vscode").lazy_load()
 
+      luasnip.setup({})
+
 			cmp.setup({
         preselect = cmp.PreselectMode.None,
 				snippet = {
 					expand = function(args)
-            print("Expanding")
-						require("luasnip").lsp_expand(args.body) -- For `luasnip` users.
+						luasnip.lsp_expand(args.body) -- For `luasnip` users.
 					end,
 				},
 				window = {
@@ -67,8 +77,8 @@ return {
 				sources = cmp.config.sources({
 					{ name = "nvim_lsp" },
 					{ name = "luasnip" },
-				}, {
 					{ name = "buffer" },
+					{ name = "path" },
 				}),
 			})
 		end,
