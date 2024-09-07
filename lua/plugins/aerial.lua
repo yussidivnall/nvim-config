@@ -6,5 +6,15 @@ return {
      "nvim-treesitter/nvim-treesitter",
      "nvim-tree/nvim-web-devicons"
   },
-  vim.keymap.set("n", "<C-m>", ":AerialToggle right<CR>")
+  config = function()
+    require("aerial").setup({
+      history=true,
+      on_attach = function(bufnr)
+        -- Jump forwards/backwards with '{' and '}'
+        vim.keymap.set("n", "{", "<cmd>AerialPrev<CR>", { buffer = bufnr })
+        vim.keymap.set("n", "}", "<cmd>AerialNext<CR>", { buffer = bufnr })
+        vim.keymap.set("n", "<C-m>", ":AerialToggle right<CR>")
+      end,
+    })
+  end,
 }
