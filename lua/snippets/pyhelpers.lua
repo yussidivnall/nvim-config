@@ -24,3 +24,9 @@ ls.add_snippets("python", {
   }),
 })
 
+
+ls.add_snippets("all", {
+  ls.parser.parse_snippet("expand", "lalalalala")
+})
+
+

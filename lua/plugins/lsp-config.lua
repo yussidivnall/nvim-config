@@ -45,7 +45,35 @@ return {
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
       local lspconfig = require("lspconfig")
 
-      lspconfig.lua_ls.setup({})
+      lspconfig.lua_ls.setup({
+        settings = {
+          Lua = {
+            runtime = {
+              -- LuaJIT in the case of Neovim
+              version = "LuaJIT",
+              path = vim.split(package.path, ";"),
+            },
+            diagnostics = {
+              -- Get the language server to recognize the `vim` global
+              globals = { "vim" },
+            },
+            workspace = {
+              -- Make the server aware of Neovim runtime files
+              library = {
+                [vim.fn.expand("$VIMRUNTIME/lua")] = true,
+                [vim.fn.stdpath("config") .. "/lua"] = true,
+                ["/home/uri/.local/share/nvim/lazy/LuaSnip/lua" ] = true,
+              },
+              checkThirdParty = false, -- Optional, to prevent some popups
+            },
+            telemetry = {
+              enable = false, -- Do not send telemetry data
+            },
+          },
+          -- root_dir = require("lspconfig").util.find_git_ancestor or vim.loop.cwd, -- Set this to find the root directory properly
+          root_dir = lspconfig.util.find_git_ancestor()
+        }
+      })
       lspconfig.tsserver.setup({
         capabilities = capabilities,
       })
