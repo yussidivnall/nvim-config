@@ -23,10 +23,3 @@ ls.add_snippets("python", {
     i(1, "parameter_name"), t(": "), i(2, "type"), t(" - "), i(3, "Description."),
   }),
 })
-
-
-ls.add_snippets("all", {
-  ls.parser.parse_snippet("expand", "lalalalala")
-})
-
-

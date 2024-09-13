@@ -4,22 +4,21 @@ return {
 	},
 	{
 		"hrsh7th/nvim-cmp",
-    version = "v2.*",
-    build = "make install_jsregexp",
-    dependencies = {
-      "hrsh7th/cmp-nvim-lsp",
-      "hrsh7th/cmp-buffer",
-      "hrsh7th/cmp-path",
-      "saadparwaiz1/cmp_luasnip",
-      "L3MON4D3/LuaSnip",
-    },
+		version = "v2.*",
+		build = "make install_jsregexp",
+		dependencies = {
+			"hrsh7th/cmp-nvim-lsp",
+			"hrsh7th/cmp-buffer",
+			"hrsh7th/cmp-path",
+			"saadparwaiz1/cmp_luasnip",
+			"L3MON4D3/LuaSnip",
+		},
 		config = function()
 			local cmp = require("cmp")
-      local luasnip = require("luasnip")
+			local luasnip = require("luasnip")
 			require("luasnip.loaders.from_vscode").lazy_load()
-
 			cmp.setup({
-        preselect = cmp.PreselectMode.None,
+				preselect = cmp.PreselectMode.None,
 				snippet = {
 					expand = function(args)
 						luasnip.lsp_expand(args.body) -- For `luasnip` users.
@@ -34,13 +33,14 @@ return {
 					["<C-f>"] = cmp.mapping.scroll_docs(4),
 					["<C-Space>"] = cmp.mapping.complete(),
 					["<C-e>"] = cmp.mapping.abort(),
+					-- ["S-Space"] = cmp.mapping.complete(),
 					-- ["<CR>"] = cmp.mapping.confirm({ select = true }),
 					["<CR>"] = cmp.mapping(function(fallback)
-            if cmp.get_active_entry() then
-              cmp.confirm({select = true})
-            else
-              fallback()
-            end
+						if cmp.get_active_entry() then
+							cmp.confirm({ select = true })
+						else
+							fallback()
+						end
 					end),
 
 					["<Tab>"] = cmp.mapping(function(fallback)
@@ -62,12 +62,15 @@ return {
 							fallback()
 						end
 					end, { "i", "s" }),
+					["<Esc>"] = cmp.mapping.close(),
 				}),
 				sources = cmp.config.sources({
 					{ name = "nvim_lsp" },
 					{ name = "luasnip" },
+					{ name = "nvim_lua" },
 					{ name = "buffer" },
 					{ name = "path" },
+					{ name = "emoji", insert = true },
 				}),
 			})
 		end,

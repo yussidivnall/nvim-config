@@ -6,3 +6,20 @@ vim.cmd("set shiftwidth=2")
 vim.g.mapleader = " "
 vim.keymap.set("n", "<C-h>", ":bp<CR>", {})
 vim.keymap.set("n", "<C-l>", ":bn<CR>", {})
+
+vim.api.nvim_create_user_command("Notifications", ":Telescope notify", {})
+vim.api.nvim_create_user_command("Recent", ":Telescope oldfiles", {})
+vim.api.nvim_create_user_command("Registers", ":Telescope registers", {})
+vim.api.nvim_create_user_command("Grep", ":Telescope live_grep", {})
+
+vim.api.nvim_create_user_command("GitCommits", ":Telescope git_commits", {})
+vim.api.nvim_create_user_command("GitBranchCommits", ":Telescope git_bcommits", {})
+vim.api.nvim_create_user_command("GitBranches", ":Telescope git_branches", {})
+vim.api.nvim_create_user_command("GitStatus", ":Telescope git_status", {})
+
+vim.api.nvim_create_user_command("Snippets", ":Telescope luasnip", {})
+vim.api.nvim_create_user_command("Symbols", ":Telescope lsp_document_symbols", {})
+vim.api.nvim_create_user_command("References", ":Telescope lsp_references", {})
+vim.api.nvim_create_user_command("Definition", function() vim.lsp.buf.definition() end, {})
+vim.api.nvim_create_user_command("Diagnostics", ":Telescope diagnostics", {})
+vim.api.nvim_create_user_command("Format", function() vim.lsp.buf.format() end, {})
