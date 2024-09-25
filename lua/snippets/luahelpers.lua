@@ -20,29 +20,3 @@ ls.add_snippets("lua", {
     })),
 })
 --
-local tits = function(index)
-  local ret = f(
-    function(args)
-      -- TODO
-      vim.notify(vim.inspect(args))
-      return "blah"
-    end, { index })
-  return ret
-end
--- 
-local same = function(index)
-  return f(function(args)
-    -- TODO
-    -- print(vim.inspect(args))
-    vim.notify(vim.inspect(args))
-    return ""
-  end, { index, index})
-end
-ls.add_snippets("all", {
-  s("sametest", fmt([[example: {}, function: {}]], { i(1), same(1) }))
-})
--- example: 123, function: 
-
-ls.add_snippets("all", {
-  s("tits", fmt([[tits: {}, up: {}]], {i(1), tits(1) }))
-})

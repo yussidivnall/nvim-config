@@ -3,12 +3,10 @@ local telescope = require("telescope")
 local actions = telescope.actions
 local last_test = nil
 local tests_output_file = "/tmp/pytest.out"
-
 telescope.setup({
   pickers = {
   }
 })
-
 local get_test_name = function()
   if not vim.fn.expand('%:t'):match("^test_") then
     -- If not a pytest test file (test_*.py) return nil

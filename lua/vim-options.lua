@@ -23,3 +23,22 @@ vim.api.nvim_create_user_command("References", ":Telescope lsp_references", {})
 vim.api.nvim_create_user_command("Definition", function() vim.lsp.buf.definition() end, {})
 vim.api.nvim_create_user_command("Diagnostics", ":Telescope diagnostics", {})
 vim.api.nvim_create_user_command("Format", function() vim.lsp.buf.format() end, {})
+
+-- Debug
+vim.api.nvim_create_user_command("BreakPoint", function() require("dap").toggle_breakpoint() end, {})
+vim.api.nvim_create_user_command("Debug", function() require("dap").continue() end, {})
+vim.api.nvim_create_user_command("DebugContinue", function() require("dap").continue() end, {})
+vim.api.nvim_create_user_command("DebugUI", function()  require("dapui").toggle() end, {})
+vim.api.nvim_create_user_command("DebugFloat", function()  require("dapui").float_element() end, {})
+vim.api.nvim_create_user_command("DebugConsole", function()  require("dapui").float_element("console") end, {})
+vim.api.nvim_create_user_command("DebugScopes", function()  require("dapui").float_element("scopes") end, {})
+
+
+-- vim.api.nvim_set_keymap('t', '<C-t>', '<C-\\><C-n>:CFloatTerm<CR>', {noremap = true, silent = true})
+vim.api.nvim_set_keymap('t', '<Esc><Esc>', '<C-\\><C-n>:CFloatTerm<CR>', {noremap = true, silent = true})
+
+-- Jump between windows with C-Dir-Dir
+vim.api.nvim_set_keymap('n', '<C-Left><C-Left>', '<C-w>h', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('n', '<C-Down><C-Down>', '<C-w>j', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('n', '<C-Up><C-Up>', '<C-w>k', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('n', '<C-Right><C-Right>', '<C-w>l', { noremap = true, silent = true })

@@ -10,49 +10,50 @@ return {
 			local dap = require("dap")
 			local dapui = require("dapui")
       local dappython = require("dap-python")
-
-
-
-
       local test_this = function ()
         dappython.test_method()
         dapui.open({layout=2})
       end
-      -- dap.configurations.python = {
-      --   name= "Pytest: Current File",
-      --   type= "python",
-      --   request= "launch",
-      --   -- module= "pytest",
-      --   args= {
-      --       "${file}",
-      --       "-sv",
-      --       "--log-cli-level=INFO",
-      --       "--log-file=test_out.log"
-      --   },
-      --   console= "integratedTerminal",
-      -- }
+      dap.configurations.python = {
+        {
+          type= "python",
+          name= "Pytest: Current File",
+          request= "launch",
+          module= "pytest",
+          -- program = "python",
+          args= {
+              "${file}",
+              "-sv",
+              "--log-cli-level=INFO",
+              "--log-file=test_out.log"
+          },
+          console= "integratedTerminal",
+        },
+      }
 			dapui.setup()
-      dappython.setup('./.venv/bin/python')
       -- dappython.setup('~/PythonVirtualEnvs/debugpy/bin/python')
       dappython.test_runner = 'pytest'
 
+      dappython.setup('./.venv/bin/python')
       -- When hit a breakpoint or exception
       dap.listeners.before.event_stopped.dapui_config = function(session, body)
-        print(vim.inspect(body))
-        print(vim.inspect(session))
-
-        -- for k,v in pairs(body) do
-        --   print(k, "-", v)
-        -- end
+        vim.notify(vim.inspect(body), vim.log.levels.INFO, { title="debug stopped event" })
+        -- require("notify")(vim.inspect(body))
+        if body["reason"] == "breakpoint" then
+          dapui.open()
+        end
       end
 
       dap.listeners.before.event_exited.dapui_config = function(session, body)
-        -- print(vim.inspect(body))
-        -- print(vim.inspect(session))
+        -- require("notify")(vim.inspect(session))
+        if body["exitCode"] == 1 then
+            dapui.float_element("console")  -- Open the DAP console
+        end
+        require("notify")(vim.inspect(body))
       end
       -- When debugging run ends close dapui
       dap.listeners.before.event_terminated.dapui_config = function(session,body)
-        dapui.close()
+        -- dapui.close()
       end
 
 			-- require("dapui").setup()

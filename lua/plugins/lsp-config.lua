@@ -57,13 +57,15 @@ return {
 						},
 						workspace = {
 							library = {
-                vim.env.VIMRUNTIME,
+								vim.env.VIMRUNTIME,
 								vim.api.nvim_get_runtime_file("", true),
+								--"/home/uri/.local/share/nvim/lazy/LuaSnip",
 								--"/home/uri/.local/share/nvim/lazy/telescope.nvim/lua/",
-								--"/home/uri/.local/share/nvim/lazy/LuaSnip/lua",
 							},
-							checkThirdParty = true, -- Optional, to prevent some popups
-							-- checkThirdParty = false, -- Optional, to prevent some popups
+							maxPreload = 1000, -- Increase preload limit
+							preloadFileSize = 1000, -- Increase file size limit:
+							-- checkThirdParty = true, -- Optional, to prevent some popups
+							checkThirdParty = false, -- Optional, to prevent some popups
 						},
 						completion = {
 							callSnippet = "Both", -- Suggest snippets and parameters
@@ -72,11 +74,12 @@ return {
 							enable = false, -- Do not send telemetry data
 						},
 					},
-          root_dir = vim.fs.dirname(vim.fs.find({'.git', '.vim', 'nvim'}, { upward = true })[1]),
-          cmd = { 'lua-language-server' },
+					-- root_dir = vim.fs.dirname(vim.fs.find({ ".git", ".vim", "nvim" }, { upward = true })[1]),
+					cmd = { "lua-language-server" },
 					-- root_dir = require("lspconfig").util.find_git_ancestor or vim.loop.cwd, -- Set this to find the root directory properly
 					-- root_dir = lspconfig.util.find_git_ancestor()
 				},
+				-- root_dir = vim.fs.dirname(vim.fs.find({ ".git", ".vim", "nvim" }, { upward = true })[1]),
 			})
 			lspconfig.ts_ls.setup({
 				capabilities = capabilities,
