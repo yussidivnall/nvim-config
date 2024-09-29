@@ -2,18 +2,18 @@ return {
 	{
 		"hrsh7th/cmp-nvim-lsp",
 	},
---  {
---    "folke/lazydev.nvim",
---    ft = "lua", -- only load on lua files
---    opts = {
---      library = {
---        -- See the configuration section for more details
---        -- Load luvit types when the `vim.uv` word is found
---        { path = "luvit-meta/library", words = { "vim%.uv" } },
---      },
---    },
---  },
---  { "Bilal2453/luvit-meta", lazy = true }, -- optional `vim.uv` typings
+	--  {
+	--    "folke/lazydev.nvim",
+	--    ft = "lua", -- only load on lua files
+	--    opts = {
+	--      library = {
+	--        -- See the configuration section for more details
+	--        -- Load luvit types when the `vim.uv` word is found
+	--        { path = "luvit-meta/library", words = { "vim%.uv" } },
+	--      },
+	--    },
+	--  },
+	--  { "Bilal2453/luvit-meta", lazy = true }, -- optional `vim.uv` typings
 	{
 		"hrsh7th/nvim-cmp",
 		version = "v2.*",
@@ -24,6 +24,7 @@ return {
 			"hrsh7th/cmp-path",
 			"saadparwaiz1/cmp_luasnip",
 			"L3MON4D3/LuaSnip",
+			"lukas-reineke/cmp-under-comparator",
 		},
 		config = function()
 			local cmp = require("cmp")
@@ -77,7 +78,7 @@ return {
 					["<Esc>"] = cmp.mapping.close(),
 				}),
 				sources = cmp.config.sources({
-        --{ name = "lazydev", group_index = 0 },
+					--{ name = "lazydev", group_index = 0 },
 					{ name = "nvim_lsp" },
 					{ name = "luasnip" },
 					{ name = "nvim_lua" },
@@ -85,6 +86,16 @@ return {
 					{ name = "path" },
 					{ name = "emoji", insert = true },
 				}),
+				sorting = {
+					comparators = {
+						cmp.config.compare.recently_used,
+						cmp.config.compare.score,
+						cmp.config.compare.kind,
+						cmp.config.compare.exact,
+						cmp.config.compare.offset,
+						require("cmp-under-comparator").under,
+					},
+				},
 			})
 		end,
 	},

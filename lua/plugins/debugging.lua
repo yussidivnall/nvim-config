@@ -38,7 +38,6 @@ return {
       -- When hit a breakpoint or exception
       dap.listeners.before.event_stopped.dapui_config = function(session, body)
         vim.notify(vim.inspect(body), vim.log.levels.INFO, { title="debug stopped event" })
-        -- require("notify")(vim.inspect(body))
         if body["reason"] == "breakpoint" then
           dapui.open()
         end
@@ -49,7 +48,15 @@ return {
         if body["exitCode"] == 1 then
             dapui.float_element("console")  -- Open the DAP console
         end
-        require("notify")(vim.inspect(body))
+
+        if body["exitCode"] == 2 then
+            dapui.float_element("console")  -- Open the DAP console
+        end
+
+        if body["exitCode"] == 4 then
+            dapui.float_element("console")  -- Open the DAP console
+        end
+        vim.notify(vim.inspect(body), vim.log.levels.INFO, { title="debug exited event" })
       end
       -- When debugging run ends close dapui
       dap.listeners.before.event_terminated.dapui_config = function(session,body)

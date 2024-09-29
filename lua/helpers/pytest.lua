@@ -1,53 +1,79 @@
 local ts_utils = require("nvim-treesitter.ts_utils")
-local telescope = require("telescope")
-local actions = telescope.actions
-local last_test = nil
-local tests_output_file = "/tmp/pytest.out"
-telescope.setup({
-  pickers = {
-  }
-})
-local get_test_name = function()
-  if not vim.fn.expand('%:t'):match("^test_") then
-    -- If not a pytest test file (test_*.py) return nil
-    return nil
-  end
+local pytest = {}
 
-  local test_filename = vim.fn.expand("%")
-  local node = ts_utils.get_node_at_cursor()
-  while node do
-    if node:type() == "function_definition" then
-      local node_name = node:field("name")[1]
-      local function_name = vim.treesitter.get_node_text(node_name, 0)
-      if function_name:match("^test_") then
-        return test_filename.."::"..function_name
-      end
-    end
-    node = node:parent()
-  end
-  -- Outside test function scope
-  return nil
+function pytest.update_current_test()
+  -- Check if inside a test file inside a test, set test_file and test_name if so
+	if not vim.fn.expand("%:t"):match("^test_") then
+		return nil -- Not in a test file
+	end
+	local node = ts_utils.get_node_at_cursor()
+	while node do
+		if node:type() == "function_definition" then
+			local node_name = node:field("name")[1]
+			local function_name = vim.treesitter.get_node_text(node_name, 0)
+			if function_name:match("^test_") then
+        -- in test function
+				pytest.test_file = vim.fn.expand("%")
+				pytest.test_name = function_name
+				vim.notify("Updating current test to:" .. pytest.test_file .. " - " .. pytest.test_name)
+				return {
+					pytest.test_file,
+					pytest.test_name,
+				}
+			end
+		end
+		node = node:parent()
+	end
+	return nil
 end
 
-
-local run_test = function ()
-  local test = get_test_name()
-  if test then
-    last_test = test
-  end
-
-  if not test and not last_test then
-    vim.notify("Not in a test scope and no last test set, not doing anything", vim.log.levels.WARN)
-    return nil
-  end
-
-  local cmd = "python -m pytest "..last_test
-  vim.cmd("vsplit | terminal unbuffer "..cmd.."|tee -a "..tests_output_file)
-  -- vim.cmd("vsplit | terminal"..cmd)
-  vim.cmd("startinsert")
+function pytest.get_debug_test_config(test_file, test_name)
+  -- Convenience function to return a dap python test config
+	return {
+		type = "python",
+		name = "Pytest: Current Test",
+		request = "launch",
+		module = "pytest",
+		args = {
+      test_file,
+      "-k "..test_name,
+			"-sv",
+			"--log-cli-level=INFO",
+			"--log-file=test_out.log",
+		},
+		console = "integratedTerminal",
+	}
 end
 
+function pytest.update_dap_config()
+  -- Update the "Current Test" dap python configuration to current test or add it
+	local dap = require("dap")
+	pytest.update_current_test()
+	if not pytest.test_name or not pytest.test_file then
+		return
+	end
 
--- vim.api.nvim_create_user_command("PyTest", function() get_test_name() end, {})
--- vim.api.nvim_create_user_command("PyTest", function() get_test_name() end, {})
-vim.api.nvim_create_user_command("PyTest", function() run_test() end, {})
+  local new_config = pytest.get_debug_test_config(pytest.test_file, pytest.test_name)
+
+	for idx, conf in ipairs(dap.configurations.python) do
+		if conf.name ==  "Pytest: Current Test" then
+      dap.configurations.python[idx] = new_config
+      return new_config
+		end
+	end
+  table.insert(dap.configurations.python, 1, new_config)
+  return new_config
+end
+
+function pytest.current_test()
+  -- Set current test if inside and run test
+  local ret = pytest.update_dap_config()
+  if not ret then
+    vim.notify("No test set, please run inside a test context first")
+    return
+  end
+  require("dap").run(ret)
+  return ret
+end
+
+return pytest

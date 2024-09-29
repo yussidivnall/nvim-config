@@ -7,6 +7,7 @@ vim.g.mapleader = " "
 vim.keymap.set("n", "<C-h>", ":bp<CR>", {})
 vim.keymap.set("n", "<C-l>", ":bn<CR>", {})
 
+
 vim.api.nvim_create_user_command("Notifications", ":Telescope notify", {})
 vim.api.nvim_create_user_command("Recent", ":Telescope oldfiles", {})
 vim.api.nvim_create_user_command("Registers", ":Telescope registers", {})
@@ -32,6 +33,10 @@ vim.api.nvim_create_user_command("DebugUI", function()  require("dapui").toggle(
 vim.api.nvim_create_user_command("DebugFloat", function()  require("dapui").float_element() end, {})
 vim.api.nvim_create_user_command("DebugConsole", function()  require("dapui").float_element("console") end, {})
 vim.api.nvim_create_user_command("DebugScopes", function()  require("dapui").float_element("scopes") end, {})
+
+-- Test
+vim.api.nvim_create_user_command("PyTest", function() require("helpers.pytest").current_test() end, {})
+vim.api.nvim_set_keymap('n', '<F8>', ':PyTest<cr>', {noremap = true, silent = true})
 
 
 -- vim.api.nvim_set_keymap('t', '<C-t>', '<C-\\><C-n>:CFloatTerm<CR>', {noremap = true, silent = true})
