@@ -29,6 +29,19 @@ return {
           },
           console= "integratedTerminal",
         },
+        {
+          type= "python",
+          name= "Pytest: All Tests",
+          request= "launch",
+          module= "pytest",
+          -- program = "python",
+          args= {
+              "-sv",
+              "--log-cli-level=INFO",
+              "--log-file=test_out.log"
+          },
+          console= "integratedTerminal",
+        },
       }
 			dapui.setup()
       -- dappython.setup('~/PythonVirtualEnvs/debugpy/bin/python')
@@ -40,6 +53,9 @@ return {
         vim.notify(vim.inspect(body), vim.log.levels.INFO, { title="debug stopped event" })
         if body["reason"] == "breakpoint" then
           dapui.open()
+          -- require("dapui").float_element("scopes", {enter=true})
+          -- dapui.float_element("scopes")
+          -- dapui.float_element("console")
         end
       end
 

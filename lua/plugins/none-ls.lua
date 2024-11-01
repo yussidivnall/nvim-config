@@ -2,9 +2,11 @@ return {
 	"nvimtools/none-ls.nvim",
 	dependencies = {
 		"nvimtools/none-ls-extras.nvim",
+    "ckolkey/ts-node-action",
 	},
 	config = function()
 		local null_ls = require("null-ls")
+    local ts_node_action = require("ts-node-action")
 		null_ls.setup({
 			sources = {
 				-- Code Actions:w

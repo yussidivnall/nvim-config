@@ -37,7 +37,8 @@ vim.api.nvim_create_user_command("DebugScopes", function()  require("dapui").flo
 -- Test
 vim.api.nvim_create_user_command("PyTest", function() require("helpers.pytest").current_test() end, {})
 vim.api.nvim_set_keymap('n', '<F8>', ':PyTest<cr>', {noremap = true, silent = true})
-
+-- jump to error in debug console / test output under cursor (lines starting with <path>:<line_number>)
+vim.api.nvim_create_user_command("JumpToError", function() require("helpers.pytest").jump_to_error() end, {})
 
 -- vim.api.nvim_set_keymap('t', '<C-t>', '<C-\\><C-n>:CFloatTerm<CR>', {noremap = true, silent = true})
 vim.api.nvim_set_keymap('t', '<Esc><Esc>', '<C-\\><C-n>:CFloatTerm<CR>', {noremap = true, silent = true})
