@@ -25,6 +25,8 @@ vim.api.nvim_create_user_command("Definition", function() vim.lsp.buf.definition
 vim.api.nvim_create_user_command("Diagnostics", ":Telescope diagnostics", {})
 vim.api.nvim_create_user_command("Format", function() vim.lsp.buf.format() end, {})
 
+vim.api.nvim_create_user_command("Docstring", ":DogeGenerate", {})
+
 -- Debug
 vim.api.nvim_create_user_command("BreakPoint", function() require("dap").toggle_breakpoint() end, {})
 vim.api.nvim_create_user_command("Debug", function() require("dap").continue() end, {})
@@ -48,3 +50,6 @@ vim.api.nvim_set_keymap('n', '<C-Left><C-Left>', '<C-w>h', { noremap = true, sil
 vim.api.nvim_set_keymap('n', '<C-Down><C-Down>', '<C-w>j', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n', '<C-Up><C-Up>', '<C-w>k', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n', '<C-Right><C-Right>', '<C-w>l', { noremap = true, silent = true })
+
+-- Doc
+

@@ -4,7 +4,8 @@ return {
 		dependencies = {
 			"rcarriga/nvim-dap-ui",
 			"nvim-neotest/nvim-nio",
-      "mfussenegger/nvim-dap-python"
+      "mfussenegger/nvim-dap-python",
+      "pkulchenko/MobDebug"
 		},
 		config = function()
 			local dap = require("dap")

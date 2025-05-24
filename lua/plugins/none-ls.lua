@@ -31,13 +31,11 @@ return {
         null_ls.builtins.diagnostics.dotenv_linter,
         null_ls.builtins.diagnostics.gccdiag,
         null_ls.builtins.diagnostics.proselint,
-        null_ls.builtins.diagnostics.spectral,
         null_ls.builtins.diagnostics.terraform_validate, -- Terraform
         null_ls.builtins.diagnostics.tfsec, -- Terraform Security
         null_ls.builtins.diagnostics.trivy,
-        null_ls.builtins.diagnostics.textlint,
+        -- null_ls.builtins.diagnostics.textlint,
         null_ls.builtins.diagnostics.tidy,
-        null_ls.builtins.diagnostics.vacuum,
         -- Formatting
         null_ls.builtins.formatting.buf, -- Protocol Buffers
         null_ls.builtins.formatting.biome, -- JavaScript

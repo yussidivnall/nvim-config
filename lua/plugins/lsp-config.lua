@@ -86,7 +86,15 @@ return {
 			})
 			lspconfig.pyright.setup({
         capabilities = require('cmp_nvim_lsp').default_capabilities(),
-				filetypes = { "python" },
+        settings = {
+          python = {
+            analysis = {
+              autoSearchPaths = true,
+              useLibraryCodeForTypes = true,
+            }
+          }
+        }
+				-- filetypes = { "python" },
 			})
 
 			-- https://www.arthurkoziel.com/json-schemas-in-neovim/

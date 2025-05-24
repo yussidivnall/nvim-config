@@ -7,6 +7,7 @@ return {
 			"benfowler/telescope-luasnip.nvim",
       "nvim-tree/nvim-web-devicons",
       { 'nvim-telescope/telescope-fzf-native.nvim', build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release' },
+      "debugloop/telescope-undo.nvim",
 		},
 		config = function()
       local telescope = require("telescope")
@@ -32,9 +33,11 @@ return {
 					["ui-select"] = {
 						require("telescope.themes").get_dropdown({}),
 					},
+          ["undo"] = {},
 				},
 			})
 			require("telescope").load_extension("ui-select")
+      require("telescope").load_extension("undo")
 		end,
 	},
 }

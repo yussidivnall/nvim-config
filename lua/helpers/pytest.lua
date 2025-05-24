@@ -36,14 +36,14 @@ function pytest.get_debug_test_config(test_file, test_name)
 		module = "pytest",
 		args = {
 			test_file,
-			"-k " .. test_name,
+			"-k "..test_name,
 			"-sv",
 			"--log-cli-level=INFO",
       "-vv",
 			"--log-file=test_out.log",
 		},
 		console = "integratedTerminal",
-	} 
+	}
 end
 
 function pytest.update_dap_config()
@@ -73,6 +73,21 @@ function pytest.current_test()
 		vim.notify("No test set, please run inside a test context first")
 		return
 	end
+  -- ret = {
+	-- 	type = "python",
+	-- 	name = "Pytest: Current Test",
+	-- 	request = "launch",
+	-- 	module = "pytest",
+	-- 	args = {
+	-- 		"-sv",
+	-- 		"--log-cli-level=INFO",
+  --     "-vv",
+	-- 		"--log-file=test_out.log",
+	-- 	},
+	-- 	console = "integratedTerminal",
+	-- }
+
+  -- vim.notify(vim.inspect(ret))
 	require("dap").run(ret)
 	return ret
 end
