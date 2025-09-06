@@ -6,12 +6,16 @@ vim.cmd("set shiftwidth=2")
 vim.g.mapleader = " "
 vim.keymap.set("n", "<C-h>", ":bp<CR>", {})
 vim.keymap.set("n", "<C-l>", ":bn<CR>", {})
+vim.keymap.set("n", "XX", ":bnext <BAR> bd#<CR>", { noremap = true, silent = true })
 
 
+
+vim.api.nvim_create_user_command("SaveAsRoot", ":w !sudo -A tee %", {})
 vim.api.nvim_create_user_command("Notifications", ":Telescope notify", {})
 vim.api.nvim_create_user_command("Recent", ":Telescope oldfiles", {})
 vim.api.nvim_create_user_command("Registers", ":Telescope registers", {})
 vim.api.nvim_create_user_command("Grep", ":Telescope live_grep", {})
+
 
 vim.api.nvim_create_user_command("GitCommits", ":Telescope git_commits", {})
 vim.api.nvim_create_user_command("GitBranchCommits", ":Telescope git_bcommits", {})
@@ -26,7 +30,6 @@ vim.api.nvim_create_user_command("Diagnostics", ":Telescope diagnostics", {})
 vim.api.nvim_create_user_command("Format", function() vim.lsp.buf.format() end, {})
 
 vim.api.nvim_create_user_command("Docstring", ":DogeGenerate", {})
-
 -- Debug
 vim.api.nvim_create_user_command("BreakPoint", function() require("dap").toggle_breakpoint() end, {})
 vim.api.nvim_create_user_command("Debug", function() require("dap").continue() end, {})
