@@ -21,7 +21,6 @@ return {
           name= "Pytest: Current File",
           request= "launch",
           module= "pytest",
-          -- program = "python",
           args= {
               "${file}",
               "-sv",
@@ -35,7 +34,6 @@ return {
           name= "Pytest: All Tests",
           request= "launch",
           module= "pytest",
-          -- program = "python",
           args= {
               "-sv",
               "--log-cli-level=INFO",
@@ -43,6 +41,33 @@ return {
           },
           console= "integratedTerminal",
         },
+        {
+          type= "python",
+          name= "Flask: Application",
+          request= "launch",
+          module= "flask",
+          args = { "run", "--no-debugger", "--no-reload", "--port", "5001" },
+          console= "integratedTerminal",
+          env = {
+            FLASK_APP = vim.fn.getenv("FLASK_APP") ~= vim.NIL and vim.fn.getenv("FLASK_APP") or ".",
+            FLASK_ENV = "development",
+          },
+          pythonPath = function()
+            return vim.fn.exepath("python")
+          end,
+        },
+
+        {
+          type = 'python',
+          request = 'attach',
+          name = 'Flask: Attach port 5003',
+          justMyCode = false,
+          connect = {
+            host = '127.0.0.1',
+            port = 5003,
+          } 
+        },
+
       }
 			dapui.setup()
       -- dappython.setup('~/PythonVirtualEnvs/debugpy/bin/python')

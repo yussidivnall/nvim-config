@@ -38,6 +38,7 @@ vim.api.nvim_create_user_command("DebugUI", function()  require("dapui").toggle(
 vim.api.nvim_create_user_command("DebugFloat", function()  require("dapui").float_element() end, {})
 vim.api.nvim_create_user_command("DebugConsole", function()  require("dapui").float_element("console") end, {})
 vim.api.nvim_create_user_command("DebugScopes", function()  require("dapui").float_element("scopes") end, {})
+vim.api.nvim_set_keymap('n', '<C-d>', ':DebugUI<cr>', {noremap = true, silent = true})
 
 -- Test
 vim.api.nvim_create_user_command("PyTest", function() require("helpers.pytest").current_test() end, {})
