@@ -9,14 +9,7 @@ return {
         return vim.lsp.handlers["textDocument/completion"](err, result, ctx, config)
       end
 
-			local lspconfig = require("lspconfig")
-      local cmp_nvim_lsp = require('cmp_nvim_lsp')
-			local capabilities = cmp_nvim_lsp.default_capabilities(vim.lsp.protocol.make_client_capabilities())
-
-      -- jedi
-      lspconfig.jedi_language_server.setup({
-        capabilities = capabilities,
-      })
+      vim.lsp.enable({"jedi_language_server", "lua_ls"})
 			vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
 			vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
 			vim.keymap.set("n", "gr", vim.lsp.buf.references, {})
