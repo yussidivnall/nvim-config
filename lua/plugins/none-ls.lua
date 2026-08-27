@@ -29,7 +29,7 @@ return {
 				null_ls.builtins.diagnostics.cppcheck,
 				null_ls.builtins.diagnostics.djlint,
         null_ls.builtins.diagnostics.dotenv_linter,
-        null_ls.builtins.diagnostics.gccdiag,
+        -- null_ls.builtins.diagnostics.gccdiag,
         null_ls.builtins.diagnostics.proselint,
         null_ls.builtins.diagnostics.terraform_validate, -- Terraform
         null_ls.builtins.diagnostics.tfsec, -- Terraform Security

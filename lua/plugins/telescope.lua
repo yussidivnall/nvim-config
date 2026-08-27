@@ -1,7 +1,8 @@
 return {
 	{
-		"nvim-telescope/telescope.nvim",
-		tag = "0.1.6",
+    "nvim-telescope/telescope.nvim",
+    branch = "master",
+    version = false,
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			"benfowler/telescope-luasnip.nvim",

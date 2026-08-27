@@ -1,3 +1,4 @@
+-- local pasta = require("helpers.pasta")
 vim.cmd("set expandtab")
 vim.cmd("set number")
 vim.cmd("set tabstop=2")
@@ -28,6 +29,8 @@ vim.api.nvim_create_user_command("References", ":Telescope lsp_references", {})
 vim.api.nvim_create_user_command("Definition", function() vim.lsp.buf.definition() end, {})
 vim.api.nvim_create_user_command("Diagnostics", ":Telescope diagnostics", {})
 vim.api.nvim_create_user_command("Format", function() vim.lsp.buf.format() end, {})
+vim.api.nvim_create_user_command("Close",":bd" , {})
+vim.api.nvim_create_user_command("ForceClose",":bd!" , {})
 
 vim.api.nvim_create_user_command("Docstring", ":DogeGenerate", {})
 -- Debug
@@ -55,5 +58,9 @@ vim.api.nvim_set_keymap('n', '<C-Down><C-Down>', '<C-w>j', { noremap = true, sil
 vim.api.nvim_set_keymap('n', '<C-Up><C-Up>', '<C-w>k', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n', '<C-Right><C-Right>', '<C-w>l', { noremap = true, silent = true })
 
+-- Destroy buffer with C-x
+vim.api.nvim_set_keymap('n', '<C-x>', ':Close<cr>', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('n', '<C-X>', ':ForceClose<cr>', { noremap = true, silent = true })
+--
 -- Doc
 

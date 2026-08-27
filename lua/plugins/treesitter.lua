@@ -1,5 +1,6 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
+  branch = "main",
 	build = ":TSUpdate",
   event = {"BufReadPre", "BufNewFile"},
   dependencies = {
@@ -7,7 +8,9 @@ return {
   },
 
 	config = function()
-		local ts_config = require("nvim-treesitter.configs")
+    require("nvim-treesitter.install").prefer_git = true 
+		local ts_config = require("nvim-treesitter.config")
+
 		ts_config.setup({
 			auto_install = true,
 			highlight = { enable = true },

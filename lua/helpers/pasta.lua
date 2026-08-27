@@ -88,39 +88,10 @@ end
 
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.schedule(function()
-      M.yank()
-    end)
-
-    vim.defer_fn(
-        function() 
-          M.close()
-        end,
-    2000)
-    return ""
+      vim.notify(vim.v.register)
   end,
 })
 
--- vim.keymap.set({ "n", "x" }, '"', function()
---   vim.schedule(function()
---     M.popup()
---     vim.notify("Yanked")
---   end)
---   return '"'
--- end, { expr = true, remap = false })
--- local active = false
--- vim.on_key(function() 
---   vim.schedule(function() 
---     local mode = vim.api.nvim_get_mode().mode
---     if (mode == "no" or mode == "nov") and not active then
---       vim.notify("no or nov")
---       active = true
---     elseif mode ~= "no" and mode ~= "nov" then
---       -- vim.notify("not no nor nov")
---       active = false
---     end
---   end)
--- end)
 
 
 vim.keymap.set({ "n", "x" }, '"', function()
