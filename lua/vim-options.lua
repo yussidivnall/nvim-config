@@ -32,6 +32,7 @@ vim.api.nvim_create_user_command("Format", function() vim.lsp.buf.format() end, 
 vim.api.nvim_create_user_command("Close",":bd" , {})
 vim.api.nvim_create_user_command("ForceClose",":bd!" , {})
 
+vim.api.nvim_create_user_command("SignatureHelp", function() vim.lsp.buf.signature_help() end, {})
 vim.api.nvim_create_user_command("Docstring", ":DogeGenerate", {})
 -- Debug
 vim.api.nvim_create_user_command("BreakPoint", function() require("dap").toggle_breakpoint() end, {})
