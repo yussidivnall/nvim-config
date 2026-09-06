@@ -1,4 +1,3 @@
-local ts_utils = require("nvim-treesitter.ts_utils")
 local pytest = {}
 
 function pytest.update_current_test()
@@ -6,7 +5,7 @@ function pytest.update_current_test()
 	if not vim.fn.expand("%:t"):match("^test_") then
 		return nil -- Not in a test file
 	end
-	local node = ts_utils.get_node_at_cursor()
+	local node = vim.treesitter.get_node()
 	while node do
 		if node:type() == "function_definition" then
 			local node_name = node:field("name")[1]
